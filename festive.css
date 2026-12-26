@@ -1,0 +1,48 @@
+/* Christmas + New Year look. festive.js sets data-festive and data-gift on <html>; with neither set, nothing here shows. */
+.gift-bar,.festive-lights,.festive-greeting,[data-gift-stage],[data-greeting]{display:none}
+
+/* Giveaway bar above the site header */
+html[data-gift] .gift-bar{display:flex;align-items:center;justify-content:center;gap:12px;min-height:62px;padding:9px 18px;color:#fff3d6;
+  background:linear-gradient(100deg,#6d0f1d,#a51a2c 50%,#6d0f1d);border-bottom:1px solid #f0d59466}
+.gift-bar>.gift-icon{width:32px;height:32px;flex-shrink:0}
+.gift-text{min-width:0;font-size:12px;line-height:1.4;color:#ffe3d8}
+.gift-text strong{display:block;font-size:15px;line-height:1.3;font-weight:800;letter-spacing:-.2px;color:#ffe6a3}
+.gift-cta{flex-shrink:0;display:flex;align-items:center;min-height:38px;padding:0 15px;border-radius:8px;background:linear-gradient(110deg,#f6dfa0,#d6b252);color:#3b0a10;font-size:13px;font-weight:800;white-space:nowrap}
+html[data-gift="open"] [data-gift-stage~="open"],html[data-gift="last"] [data-gift-stage~="last"],
+html[data-gift="draw"] [data-gift-stage~="draw"],html[data-gift="claim"] [data-gift-stage~="claim"]{display:inline}
+.gift-bar:focus-visible{outline-offset:-4px}
+
+/* String lights hanging under the header */
+html[data-festive] .festive-lights{display:block;position:relative;height:0;z-index:1;pointer-events:none}
+.festive-lights::before,.festive-lights::after{content:"";position:absolute;inset:0 0 auto;height:32px;background-repeat:repeat-x;background-position:50% 0}
+.festive-lights::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='32'%3E%3Cpath d='M0 0Q80 26 160 0' fill='none' stroke='%233f6b4c' stroke-width='1.6'/%3E%3Cg fill='%23294a35'%3E%3Cpath d='M25 6h6v5h-6zM77 11h6v5h-6zM129 6h6v5h-6z'/%3E%3C/g%3E%3Cellipse cx='28' cy='16' rx='4' ry='6' fill='%23ff5a4d'/%3E%3Cellipse cx='80' cy='21' rx='4' ry='6' fill='%23ffd873'/%3E%3Cellipse cx='132' cy='16' rx='4' ry='6' fill='%2354e08f'/%3E%3C/svg%3E")}
+.festive-lights::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='32'%3E%3Cdefs%3E%3CradialGradient id='r'%3E%3Cstop stop-color='%23ff5a4d' stop-opacity='.6'/%3E%3Cstop offset='1' stop-color='%23ff5a4d' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='y'%3E%3Cstop stop-color='%23ffd873' stop-opacity='.6'/%3E%3Cstop offset='1' stop-color='%23ffd873' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='g'%3E%3Cstop stop-color='%2354e08f' stop-opacity='.6'/%3E%3Cstop offset='1' stop-color='%2354e08f' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='28' cy='16' r='14' fill='url(%23r)'/%3E%3Ccircle cx='80' cy='18' r='14' fill='url(%23y)'/%3E%3Ccircle cx='132' cy='16' r='14' fill='url(%23g)'/%3E%3C/svg%3E")}
+
+/* Greeting above the main heading */
+html[data-festive] .festive-greeting{display:inline-flex;align-items:center;gap:7px;margin:0 0 14px;padding:5px 12px;border:1px solid #f0d59455;border-radius:20px;background:#a51a2c38;color:#ffe6a3;font-size:12px;font-weight:700}
+html[data-festive="christmas"] [data-greeting="christmas"],html[data-festive="newyear"] [data-greeting="newyear"]{display:inline}
+html[data-festive] .hero{padding-top:48px}
+
+/* Santa hat on the header logo, until 31 December */
+html[data-festive="christmas"] .brand{position:relative}
+html[data-festive="christmas"] .brand::before{content:"";position:absolute;left:9px;top:-7px;width:30px;height:23px;transform:rotate(-10deg);pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 46'%3E%3Cpath d='M9 36C13 15 27 3 40 7c8 2 12 9 13 17l-6 1c-2-4-4-6-7-6 5 5 8 11 9 18z' fill='%23d3202f'/%3E%3Cpath d='M40 19c5 5 8 11 9 18H38c1-7 1-13 2-18z' fill='%23a51624'/%3E%3Crect x='4' y='33' width='50' height='11' rx='5.5' fill='%23fff'/%3E%3Ccircle cx='51' cy='27' r='6' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* Snow, then confetti from 1 January. One short fall, only where full motion is on. */
+.festive-fall{position:absolute;inset:0;overflow:hidden;pointer-events:none;display:none}
+html[data-festive][data-motion="full"] .festive-fall{display:block}
+.festive-fall i{position:absolute;top:-12px;width:var(--size);height:var(--size);border-radius:50%;background:#fff;opacity:0;animation:festive-fall linear 2 both}
+html[data-festive="newyear"] .festive-fall i{width:5px;height:9px;border-radius:1px;background:#f0d594}
+html[data-festive="newyear"] .festive-fall i:nth-child(3n){background:#ff5a4d}
+html[data-festive="newyear"] .festive-fall i:nth-child(3n+1){background:#54e08f}
+html[data-motion="full"] .festive-lights::after{animation:festive-twinkle 1.6s ease-in-out 5}
+@keyframes festive-fall{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.75}80%{opacity:.5}100%{transform:translate3d(var(--drift),380px,0) rotate(300deg);opacity:0}}
+@keyframes festive-twinkle{50%{opacity:.25}}
+
+@media(max-width:480px){
+  html[data-gift] .gift-bar{gap:10px;padding:9px 14px}
+  .gift-text{font-size:11px}
+  .gift-text strong{font-size:14px}
+  .gift-cta{padding:0 12px;font-size:12px}
+  .gift-bar .gift-wide{display:none!important}
+}
