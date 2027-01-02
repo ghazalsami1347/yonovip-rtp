@@ -6,13 +6,15 @@
   const at = value => Date.parse(value + '+05:30');
 
   // Raffle dates from https://yonovipcodes.com/#new-year-gift - update both places together.
-  const LAST_DAY = at('2026-12-31T00:00:00');
-  const ENTRIES_CLOSE = at('2027-01-01T00:00:00');
-  const DRAW = at('2027-01-01T12:00:00');
+  // Extended: join by 5 Jan 11:59 PM, draw on 6 Jan at 12 noon.
+  const LAST_DAY = at('2027-01-05T00:00:00');
+  const ENTRIES_CLOSE = at('2027-01-06T00:00:00');
+  const DRAW = at('2027-01-06T12:00:00');
   const CLAIMS_END = at('2027-02-01T00:00:00');
-  // Last day of decorations is 7 January.
+  // Decorations: Christmas look until New Year, then the New Year look up to and including 7 January.
+  const NEW_YEAR = at('2027-01-01T00:00:00');
   const DECOR_END = at('2027-01-08T00:00:00');
-  const CHANGES = [LAST_DAY, ENTRIES_CLOSE, DRAW, DECOR_END, CLAIMS_END];
+  const CHANGES = [NEW_YEAR, LAST_DAY, ENTRIES_CLOSE, DRAW, DECOR_END, CLAIMS_END];
 
   let timer;
   function set(name, value) {
@@ -21,7 +23,7 @@
   function update() {
     const now = Date.now();
     set('gift', now < LAST_DAY ? 'open' : now < ENTRIES_CLOSE ? 'last' : now < DRAW ? 'draw' : now < CLAIMS_END ? 'claim' : '');
-    set('festive', now < ENTRIES_CLOSE ? 'christmas' : now < DECOR_END ? 'newyear' : '');
+    set('festive', now < NEW_YEAR ? 'christmas' : now < DECOR_END ? 'newyear' : '');
     clearTimeout(timer);
     const next = CHANGES.find(time => time > now);
     if (next) timer = setTimeout(update, Math.min(next - now + 50, 86400000));
